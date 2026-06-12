@@ -11,3 +11,6 @@ phpunit.xml
 phpstan.neon
 testbench.yaml
 vendor
+
+# Compiled assets (built by npm/pnpm)
+/resources/dist/

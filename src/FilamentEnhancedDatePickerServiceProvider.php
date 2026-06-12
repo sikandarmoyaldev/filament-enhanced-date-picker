@@ -2,9 +2,8 @@
 
 namespace SikandarMoyalDev\FilamentEnhancedDatePicker;
 
-use Filament\Support\Assets\Js;
+use Filament\Support\Assets\AlpineComponent;
 use Filament\Support\Facades\FilamentAsset;
-
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
@@ -18,12 +17,10 @@ class FilamentEnhancedDatePickerServiceProvider extends PackageServiceProvider
             ->hasViews();
     }
 
-    public function packageBooted(): void
+    public function packageRegistered(): void
     {
-        // Register the compiled Flatpickr Alpine component
         FilamentAsset::register([
-            Js::make('enhanced-date-picker', __DIR__ . '/../resources/dist/enhanced-date-picker.js')
-                ->loadedOnRequest(), // Only loads when the field is actually used
+            AlpineComponent::make('enhancedDatePicker', __DIR__ . '/../resources/dist/enhanced-date-picker.js'),
         ], 'sikandarmoyaldev/filament-enhanced-date-picker');
     }
 }
