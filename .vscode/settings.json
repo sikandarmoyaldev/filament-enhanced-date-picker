@@ -1,0 +1,112 @@
+{
+    // --- Editor Formatting & Behavior ---
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+
+    // --- Clean Explorer Side-Panel Trimming (Plugin Optimized) ---
+    "files.exclude": {
+        "**/node_modules": true,
+        "**/vendor": true,
+        "**/bin": true,
+        "**/dist": true,
+        "**/.DS_Store": true,
+        "**/*.log": true,
+        "pnpm-debug.log*": true,
+        "**/.git": true,
+        "**/composer.lock": false,
+        "**/package-lock.json": false
+    },
+
+    // --- Search Engine Performance Optimization ---
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/vendor": true,
+        "**/dist": true,
+        "**/composer.lock": true,
+        "**/package-lock.json": true,
+        "**/CHANGELOG.md": true
+    },
+
+    // --- File Nesting View Rules (Laravel/Filament Specific) ---
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.expand": false,
+    "explorer.fileNesting.patterns": {
+        ".env.local": ".env.*",
+        "package.json": "package-lock.json, pnpm-lock.yaml, .prettierrc*, prettier.config.*, eslint.config.*, tsconfig*.json, vite.config.*, postcss.config.*",
+        "composer.json": "composer.lock, phpunit.xml.dist, phpstan.neon.dist, pint.json, rector.php",
+        "*.blade.php": "*.blade.css, *.blade.js"
+    },
+
+    // --- Automated Linting & Imports Optimization (PHP Focused) ---
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit",
+        "source.fixAll.eslint": "explicit"
+    },
+
+    // --- Language Specific Settings ---
+    "[php]": {
+        "editor.defaultFormatter": "bmewburn.vscode-intelephense-client",
+        "editor.formatOnSave": true
+    },
+    "[blade]": {
+        "editor.defaultFormatter": "mikestead.dotenv",
+        "editor.formatOnSave": true
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+    },
+
+    // --- Filament & Laravel IntelliSense Support ---
+    "intelephense.environment.includePaths": ["./vendor", "./src"],
+    "intelephense.stubs": [
+        "apache",
+        "bcmath",
+        "Core",
+        "ctype",
+        "curl",
+        "date",
+        "dom",
+        "fileinfo",
+        "filter",
+        "hash",
+        "iconv",
+        "json",
+        "libxml",
+        "mbstring",
+        "mysqlnd",
+        "openssl",
+        "pcre",
+        "PDO",
+        "pdo_mysql",
+        "Phar",
+        "posix",
+        "readline",
+        "Reflection",
+        "session",
+        "SimpleXML",
+        "sockets",
+        "sodium",
+        "SPL",
+        "standard",
+        "tokenizer",
+        "xml",
+        "xmlreader",
+        "xmlwriter",
+        "zip",
+        "zlib",
+        "laravel",
+        "filament"
+    ],
+
+    // --- Blade Template Support ---
+    "blade.format.enable": true,
+    "emmet.includeLanguages": {
+        "blade": "html"
+    }
+}
